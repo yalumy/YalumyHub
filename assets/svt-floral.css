@@ -40,3 +40,17 @@ body.focus-body,body.relax-body{background:linear-gradient(145deg,#fffafb,#fff1f
 .choice.active,.preset.active,.theme-chip.active,.friend-choice.active,.feeling-card.active,.segmented button.active{background:#fff0f5!important;border-color:var(--y-pink-strong)!important;color:var(--y-rose)!important}
 .ring-base{stroke:#f5e8ed!important}.ring-progress{stroke:var(--y-rose)!important}.breath-circle{background:radial-gradient(circle,#fff 20%,#f9e0e9 100%)!important;border:1px solid #edc5d3!important;color:var(--y-ink)!important}
 @media(max-width:700px){.container,.wrap,main{width:calc(100% - 26px)!important}.navbar,.topbar{flex-wrap:wrap;gap:10px}.nav-links,.main-nav,.nav{flex-wrap:wrap;gap:12px!important}.grid,.cards,.content-grid{grid-template-columns:1fr!important}.hero{padding:30px 22px!important}.focus-layout{grid-template-columns:1fr!important;padding:12px!important}.yalumy-bottom-nav{bottom:8px;gap:2px;padding:6px}.yalumy-bottom-nav a{font-size:.77rem;padding:8px 10px}}
+
+/* Shared header: same brand, links and spacing on every page. */
+.yalumy-shared-header{position:sticky;top:0;z-index:1100;display:flex;align-items:center;justify-content:space-between;gap:22px;width:100%;padding:13px max(22px,calc((100% - 1120px)/2));background:rgba(255,253,253,.96);border-bottom:1px solid var(--y-line);box-shadow:0 3px 18px rgba(90,55,69,.04);backdrop-filter:blur(12px)}
+.yalumy-shared-brand{display:flex;align-items:center;gap:10px;color:var(--y-ink)!important;text-decoration:none;font-weight:800;font-size:1.12rem;white-space:nowrap}
+.yalumy-shared-brand img{width:34px;height:34px;object-fit:contain}
+.yalumy-shared-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.5vw,28px)}
+.yalumy-shared-nav a{color:var(--y-muted)!important;text-decoration:none;font-size:.92rem;font-weight:650;white-space:nowrap}
+.yalumy-shared-nav a:hover,.yalumy-shared-nav a[aria-current=page]{color:var(--y-rose)!important}
+.yalumy-header-language{display:inline-flex!important;align-items:center;justify-content:center;background:#fff!important;border:1px solid var(--y-line)!important;border-radius:999px!important;padding:8px 14px!important;color:var(--y-rose)!important;white-space:nowrap}
+.yalumy-shared-header .header-actions{display:flex;align-items:center;gap:8px}
+.yalumy-shared-header .icon-btn{border:1px solid var(--y-line)!important;border-radius:50%!important;background:#fff!important;color:var(--y-rose)!important}
+.yalumy-shared-header .close-btn{display:none!important}
+.yalumy-bottom-nav{display:none!important}body{padding-bottom:20px!important}
+@media(max-width:720px){.yalumy-shared-header{position:relative;flex-wrap:wrap;justify-content:center;padding:12px 14px;gap:9px}.yalumy-shared-brand{margin-inline:auto}.yalumy-shared-nav{order:3;width:100%;gap:0;justify-content:space-around}.yalumy-shared-nav a{font-size:.82rem}.yalumy-header-language{position:absolute;right:12px;top:12px;font-size:.78rem;padding:6px 10px!important}[dir=rtl] .yalumy-header-language{right:auto;left:12px}.yalumy-shared-header .header-actions{position:absolute;left:12px;top:10px}[dir=rtl] .yalumy-shared-header .header-actions{left:auto;right:12px}}
