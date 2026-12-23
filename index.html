@@ -28,4 +28,6 @@ const button=document.getElementById('langToggle');
 function setLanguage(lang){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});button.textContent=lang==='en'?'العربية':'English';localStorage.setItem('yalumy-language',lang)}
 button.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'ar':'en'));
 setLanguage(localStorage.getItem('yalumy-language')||'en');
-</script></body></html>
+</script>
+<script src="assets/site.js"></script>
+</body></html>
