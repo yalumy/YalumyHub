@@ -1,26 +1,26 @@
-// Yalumy shared layer: keep navigation simple and preserve existing lesson scripts.
+// Shared Yalumy navigation and visual theme. Existing lesson/game scripts remain untouched.
 (() => {
   const path = location.pathname;
   const marker = "/YalumyHub/";
-  const markerIndex = path.indexOf(marker);
-  let root = markerIndex >= 0 ? path.slice(0, markerIndex + marker.length) : "/";
-  if (markerIndex < 0 && path.startsWith("/YalumyHub/")) root = "/YalumyHub/";
-  const style = document.createElement("link");
-  style.rel = "stylesheet"; style.href = root + "assets/svt-floral.css";
-  document.head.appendChild(style);
-
-  const key = "yalumy-language";
-  let language = localStorage.getItem(key) || document.documentElement.lang || "en";
-  const button = document.getElementById("langToggle") || document.getElementById("yalumyLanguageToggle") || (() => {
-    const b = document.createElement("button"); b.type = "button"; b.id = "yalumyLanguageToggle"; b.className = "yalumy-language-toggle"; document.body.appendChild(b); return b;
-  })();
-  const apply = () => {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-    document.body.classList.toggle("arabic-interface", language === "ar");
-    document.querySelectorAll("[data-en][data-ar]").forEach(el => { el.innerHTML = el.dataset[language]; });
-    button.textContent = language === "ar" ? "English" : "العربية";
-  };
-  button.addEventListener("click", () => { language = language === "ar" ? "en" : "ar"; localStorage.setItem(key, language); apply(); });
-  apply();
+  const idx = path.indexOf(marker);
+  const root = idx >= 0 ? path.slice(0, idx + marker.length) : "/";
+  const css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = root + "assets/svt-floral.css";
+  document.head.appendChild(css);
+  if (document.querySelector(".yalumy-bottom-nav")) return;
+  const nav = document.createElement("nav");
+  nav.className = "yalumy-bottom-nav";
+  nav.setAttribute("aria-label", "Yalumy navigation");
+  const items = [
+    ["Home", root + "index.html", path === root || path.endsWith("/index.html") && !/\/(courses|lessons|focus|relax)\//.test(path)],
+    ["SVT Lessons", root + "courses/index.html", /\/(courses|lessons|flashcards|games)\//.test(path)],
+    ["Focus", root + "focus/index.html", /\/focus\//.test(path)],
+    ["Breathe", root + "relax/index.html", /\/relax\//.test(path)]
+  ];
+  items.forEach(([label, href, active]) => {
+    const a = document.createElement("a"); a.href = href; a.textContent = label;
+    if (active) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+  document.body.appendChild(nav);
 })();
