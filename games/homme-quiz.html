@@ -42,4 +42,6 @@ function choose(i,b){if(answered)return;answered=true;const q=questions[current]
 next.onclick=()=>{current++;current<questions.length?render():finish()};function finish(){quiz.style.display='none';result.style.display='block';document.getElementById('finalScore').textContent=`${score} / ${questions.length}`;const p=score/questions.length;document.getElementById('resultMessage').textContent=p>=.85?'Excellent ! Tu maîtrises très bien le cours.':p>=.6?'Très bien ! Révise encore les points où tu as hésité.':'Reprends le PDF tranquillement puis retente le quiz.'}
 document.getElementById('restartButton').onclick=()=>{current=0;score=0;quiz.style.display='block';result.style.display='none';render()};const tt=document.getElementById('themeToggle');if(localStorage.getItem('yalumy-theme')==='dark'){document.body.classList.add('dark');tt.textContent='☀️'}tt.onclick=()=>{document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');tt.textContent=d?'☀️':'🌙';localStorage.setItem('yalumy-theme',d?'dark':'light')};render();
 </script><script src="../assets/site.js"></script>
+
+<script src="../assets/site.js"></script>
 </body></html>
