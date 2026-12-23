@@ -24,3 +24,13 @@ body.focus-body{min-height:100vh;background:linear-gradient(145deg,#fffafb,#fff2
 .relax-body{min-height:100vh;background:linear-gradient(145deg,#fffafb,#fff1f5)!important}.relax-shell{max-width:1050px!important;padding:28px 20px!important}.relax-intro{padding:28px!important}.feeling-options{gap:12px!important}.breathing-studio{padding:26px!important}.breath-circle{background:radial-gradient(circle,#fff 20%,#f9e0e9 100%)!important;border:1px solid #edc5d3!important;box-shadow:0 0 0 12px rgba(245,220,229,.35)!important;color:var(--floral-ink)!important}.studio-controls{border-top:1px solid var(--floral-line)!important}.breath-note{font-size:.9rem}
 @media(max-width:850px){.focus-layout{grid-template-columns:1fr!important}.custom-panel{max-width:none}.focus-stage{order:-1}.cards,.grid,.content-grid{grid-template-columns:1fr!important}}
 @media(max-width:620px){.wrap{width:min(100% - 28px,1120px)}.topbar{flex-wrap:wrap;gap:12px}.nav,.nav-links,.main-nav{width:100%;justify-content:space-between;gap:8px;font-size:.82rem}.hero{padding:34px 24px!important;min-height:0!important}.focus-layout{padding:12px!important}.focus-header,.relax-header{padding:12px 16px!important}.breathing-studio{padding:18px!important}}
+/* Final simplification: keep the timer and breathing controls prominent. */
+a[href*="memory-map"],a[href*="the-owner"],a[href*="podcast"],a[href*="shop"]{display:none!important}
+.theme-toggle{display:none!important}
+body.focus-body .focus-layout{grid-template-columns:minmax(260px,340px) minmax(0,1fr)!important}
+body.focus-body .custom-panel,body.focus-body .focus-friend{display:none!important}
+body.relax-body .studio-controls{display:none!important}
+.simple-nav{display:flex;align-items:center;gap:18px;margin-inline:auto}
+.simple-nav a{color:var(--floral-muted);text-decoration:none;font-size:.92rem}
+.simple-nav a:hover{color:var(--floral-rose)}
+@media(max-width:680px){.simple-nav{order:3;width:100%;justify-content:center;gap:22px;padding:6px 0}.focus-header,.relax-header{flex-wrap:wrap}}
