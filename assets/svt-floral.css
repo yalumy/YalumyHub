@@ -54,3 +54,32 @@ body.focus-body,body.relax-body{background:linear-gradient(145deg,#fffafb,#fff1f
 .yalumy-shared-header .close-btn{display:none!important}
 .yalumy-bottom-nav{display:none!important}body{padding-bottom:20px!important}
 @media(max-width:720px){.yalumy-shared-header{position:relative;flex-wrap:wrap;justify-content:center;padding:12px 14px;gap:9px}.yalumy-shared-brand{margin-inline:auto}.yalumy-shared-nav{order:3;width:100%;gap:0;justify-content:space-around}.yalumy-shared-nav a{font-size:.82rem}.yalumy-header-language{position:absolute;right:12px;top:12px;font-size:.78rem;padding:6px 10px!important}[dir=rtl] .yalumy-header-language{right:auto;left:12px}.yalumy-shared-header .header-actions{position:absolute;left:12px;top:10px}[dir=rtl] .yalumy-shared-header .header-actions{left:auto;right:12px}}
+
+
+/* Consistent lesson detail pages */
+.lesson-page{max-width:1000px!important;padding-top:28px!important}
+.lesson-hero{margin:22px 0 38px!important}
+.lesson-eyebrow,.lesson-section-label,.lesson-card-kicker{display:inline-block;color:var(--y-rose);font-size:.76rem;font-weight:800;letter-spacing:.11em}
+.lesson-hero h1{margin:12px 0 14px!important;line-height:1.16!important}
+.lesson-hero p{max-width:680px;font-size:1.05rem!important;margin:0 0 24px!important}
+.lesson-hero .btn{display:inline-flex;text-decoration:none}
+.lesson-section{margin:38px 0!important}
+.lesson-section .section-title{margin-bottom:20px!important}
+.lesson-section .section-title h2{margin:6px 0!important}
+.lesson-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lesson-resource-card{display:flex;align-items:center;gap:16px;padding:22px;background:#fff;border:1px solid var(--y-line);border-radius:20px;box-shadow:var(--y-shadow);min-width:0}
+.lesson-resource-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;background:#fff0f5;border-radius:15px;font-size:1.35rem}
+.lesson-resource-card>div:nth-child(2){flex:1;min-width:0}
+.lesson-resource-card h3,.lesson-activity-card h3{margin:5px 0!important}
+.lesson-resource-card p,.lesson-activity-card p{margin:0!important;font-size:.92rem}
+.lesson-resource-card .resource-open{display:inline-flex;white-space:nowrap;text-decoration:none;font-weight:750;font-size:.88rem}
+.lesson-activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lesson-activity-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lesson-activity-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:205px;padding:23px;background:#fff;border:1px solid var(--y-line);border-radius:20px;box-shadow:var(--y-shadow);text-decoration:none;transition:transform .18s,border-color .18s}
+.lesson-activity-card:hover{transform:translateY(-3px);border-color:var(--y-pink-strong)}
+.lesson-activity-card>span{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#fff0f5;font-size:1.3rem}
+.lesson-activity-card b{margin-top:auto;padding-top:8px;color:var(--y-rose);font-size:.88rem}
+.lesson-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--y-line);border-radius:22px;background:#171217;box-shadow:var(--y-shadow)}
+.lesson-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lesson-page footer{margin:44px 0 20px!important;padding:22px 0;border-top:1px solid var(--y-line)}
+@media(max-width:720px){.lesson-page{width:calc(100% - 26px)!important;padding-top:12px!important}.lesson-hero{margin:12px 0 28px!important}.lesson-resource-grid,.lesson-activity-grid,.lesson-activity-grid-two{grid-template-columns:1fr}.lesson-resource-card{align-items:flex-start;flex-wrap:wrap;padding:18px}.lesson-resource-card>div:nth-child(2){flex:1 1 calc(100% - 64px)}.lesson-resource-card .resource-open{margin-left:64px}.lesson-activity-card{min-height:unset}.lesson-activity-card b{margin-top:4px}}
