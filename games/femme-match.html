@@ -23,4 +23,7 @@ function build(){selected=[];matched=0;tries=0;grid.innerHTML='';pc.textContent=
 function select(el){if(el.classList.contains('matched')||el.classList.contains('selected')||selected.length===2)return;el.classList.add('selected');selected.push(el);if(selected.length===2){tries++;at.textContent=`${tries} essais`;check()}}
 function check(){const[a,b]=selected;if(a.dataset.id===b.dataset.id&&a.dataset.type!==b.dataset.type){a.classList.remove('selected');b.classList.remove('selected');a.classList.add('matched');b.classList.add('matched');selected=[];matched++;pc.textContent=`${matched} / ${pairs.length} paires`;if(matched===pairs.length){msg.textContent=`Bravo ! Tu as trouvé les ${pairs.length} paires en ${tries} essais.`;msg.style.display='block';restart.style.display='block'}}else{a.classList.add('wrong');b.classList.add('wrong');setTimeout(()=>{a.classList.remove('selected','wrong');b.classList.remove('selected','wrong');selected=[]},700)}}
 restart.onclick=build;const tt=document.getElementById('themeToggle');if(localStorage.getItem('yalumy-theme')==='dark'){document.body.classList.add('dark');tt.textContent='☀️'}tt.onclick=()=>{document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');tt.textContent=d?'☀️':'🌙';localStorage.setItem('yalumy-theme',d?'dark':'light')};build();
-</script><script src="../assets/site.js"></script></body></html>
+</script>
+
+<script src="../assets/site.js"></script>
+</body></html>

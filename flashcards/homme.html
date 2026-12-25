@@ -82,6 +82,9 @@
     document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');filtered=b.dataset.cat==='ALL'?[...cards]:cards.filter(c=>c.category===b.dataset.cat);index=0;show()});
     const toggle=$('themeToggle'),saved=localStorage.getItem('yalumy-theme');if(saved==='dark'){document.body.classList.add('dark');toggle.textContent='☀️'}toggle.onclick=()=>{document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');toggle.textContent=dark?'☀️':'🌙';localStorage.setItem('yalumy-theme',dark?'dark':'light')};show();
   </script>
+
+
+
 <script src="../assets/site.js"></script>
 </body>
 </html>
