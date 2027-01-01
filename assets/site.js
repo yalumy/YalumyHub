@@ -28,6 +28,7 @@
   const links = [
     ["Home", "index.html", path.endsWith("/index.html") && !/\/(courses|lessons|focus|relax)\//.test(path)],
     ["SVT Lessons", "courses/index.html", /\/(courses|lessons|flashcards|games)\//.test(path)],
+    ["Board", "board/index.html", path.includes("/board/")],
     ["Focus", "focus/index.html", /\/focus\//.test(path)],
     ["Breathe", "relax/index.html", /\/relax\//.test(path)]
   ];
