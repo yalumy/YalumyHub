@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Draw, sketch and understand your SVT lessons on the interactive Yalumy Board.">
+<meta name="theme-color" content="#f7f0e6"><title>Board | Yalumy</title>
+<link rel="icon" href="../assets/images/favicon.png"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../assets/svt-floral.css">
+<style>
+.board-page{width:min(1180px,calc(100% - 32px));margin:auto;padding:28px 0 46px}
+.board-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:8px 0 22px}
+.board-kicker{color:#8b3b50;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.board-intro h1{margin:7px 0 5px;font-size:clamp(2rem,4vw,3rem);line-height:1.12}
+.board-intro p{max-width:640px;margin:0;color:#765f64}
+.board-tip{padding:10px 14px;border:1px solid #eadbd7;border-radius:14px;background:#fff;color:#785a60;font-size:.82rem}
+.board-workspace{overflow:hidden;border:1px solid #eadbd7;border-radius:23px;background:#fff;box-shadow:0 16px 48px rgba(80,32,48,.08)}
+.board-toolbar{display:grid;gap:13px;padding:16px;background:#fffdfc;border-bottom:1px solid #f0e5e2}
+.tool-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tool-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tool-label{margin-right:3px;color:#8a6d73;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.board-tool,.board-action,.board-mode{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 12px;border:1px solid #eadbd7;border-radius:12px;background:#fff;color:#50363d;font:600 .84rem inherit;cursor:pointer;transition:.18s ease}
+.board-tool:hover,.board-action:hover,.board-mode:hover{border-color:#cbaab0;transform:translateY(-1px)}
+.board-tool[aria-pressed=true],.board-mode[aria-pressed=true]{border-color:#8d334c;background:#f8edf0;color:#7b263f;box-shadow:inset 0 0 0 1px #8d334c}
+.tool-symbol{font-size:1.05rem;line-height:1}
+.board-divider{width:1px;height:28px;background:#eee2df;margin:0 3px}
+.color-list{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.color-swatch{width:27px;height:27px;padding:0;border:2px solid #fff;border-radius:50%;outline:1px solid #d9c9c8;cursor:pointer}
+.color-swatch[aria-pressed=true]{outline:2px solid #8d334c;outline-offset:2px}
+.color-swatch[data-color="#ffffff"]{box-shadow:inset 0 0 0 1px #ccc}
+.size-control{display:flex;align-items:center;gap:9px;min-width:185px}
+.size-control label{font-size:.78rem;font-weight:700;color:#725a60;white-space:nowrap}
+.size-control input{width:100%;accent-color:#8d334c}
+.size-value{min-width:32px;text-align:end;color:#7b263f;font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.board-spacer{flex:1}
+.board-action.primary{background:#7d263f;border-color:#7d263f;color:white}
+.board-action.danger{color:#9b3d4e}
+.board-stage{padding:clamp(10px,2vw,20px);background:linear-gradient(135deg,#faf5f2,#f5eeeb)}
+.board-canvas-wrap{position:relative;width:100%;height:clamp(340px,58vw,680px);min-height:340px;overflow:hidden;border:1px solid rgba(45,25,30,.13);border-radius:15px;background:#202228;box-shadow:0 5px 18px rgba(20,10,15,.13)}
+#drawingBoard{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.canvas-hint{position:absolute;right:16px;bottom:12px;pointer-events:none;color:rgba(255,255,255,.48);font-size:.72rem}
+.board-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 17px;color:#826c70;font-size:.77rem}
+.board-footer strong{color:#7b263f}#imageInput{display:none}
+@media(max-width:760px){.board-page{width:calc(100% - 20px);padding-top:17px}.board-intro{align-items:flex-start;flex-direction:column;gap:10px}.board-tip{font-size:.76rem}.board-toolbar{padding:12px;gap:12px}.tool-row,.tool-group{gap:7px}.board-tool,.board-action,.board-mode{min-height:37px;padding:7px 10px;font-size:.78rem}.board-divider{display:none}.size-control{min-width:min(100%,230px);flex:1}.board-spacer{display:none}.board-canvas-wrap{height:min(68vh,560px);min-height:320px}.board-footer{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<main class="board-page">
+<section class="board-intro"><div><span class="board-kicker">✦ Your visual learning space</span><h1>Think it. Draw it. <em style="color:#8d334c">Understand it.</em></h1><p>Sketch a process, connect ideas, or draw a diagram to make your SVT lessons easier to understand.</p></div><div class="board-tip">✎ Works with touch, mouse and stylus</div></section>
+<section class="board-workspace" aria-label="Interactive drawing board">
+<div class="board-toolbar">
+<div class="tool-row"><div class="tool-group" role="group" aria-label="Board surface"><span class="tool-label">Surface</span><button class="board-mode" type="button" data-surface="black" aria-pressed="true">● Black</button><button class="board-mode" type="button" data-surface="white" aria-pressed="false">○ White</button><button class="board-mode" type="button" data-surface="green" aria-pressed="false">● Green</button></div><span class="board-spacer"></span><div class="tool-group" role="group" aria-label="History and board actions"><button class="board-action" id="undoBtn" type="button">↶ Undo</button><button class="board-action" id="redoBtn" type="button">↷ Redo</button><button class="board-action danger" id="clearBtn" type="button">⌫ Clear</button></div></div>
+<div class="tool-row"><div class="tool-group" role="group" aria-label="Drawing tools"><span class="tool-label">Tools</span><button class="board-tool" type="button" data-tool="pen" aria-pressed="true"><span class="tool-symbol">✎</span> Pencil</button><button class="board-tool" type="button" data-tool="marker" aria-pressed="false"><span class="tool-symbol">▰</span> Marker</button><button class="board-tool" type="button" data-tool="eraser" aria-pressed="false"><span class="tool-symbol">◩</span> Eraser</button></div><span class="board-divider"></span><div class="size-control"><label for="toolSize">Size</label><input id="toolSize" type="range" min="1" max="42" value="4"><output class="size-value" id="sizeValue" for="toolSize">4 px</output></div></div>
+<div class="tool-row"><div class="tool-group" role="group" aria-label="Ink color"><span class="tool-label">Colors</span><div class="color-list">
+<button class="color-swatch" type="button" data-color="#ffffff" style="background:#fff" aria-label="White" aria-pressed="true"></button><button class="color-swatch" type="button" data-color="#242424" style="background:#242424" aria-label="Charcoal" aria-pressed="false"></button><button class="color-swatch" type="button" data-color="#e34b63" style="background:#e34b63" aria-label="Rose red" aria-pressed="false"></button><button class="color-swatch" type="button" data-color="#f2a33a" style="background:#f2a33a" aria-label="Orange" aria-pressed="false"></button><button class="color-swatch" type="button" data-color="#f3d45c" style="background:#f3d45c" aria-label="Yellow" aria-pressed="false"></button><button class="color-swatch" type="button" data-color="#55b987" style="background:#55b987" aria-label="Green" aria-pressed="false"></button><button class="color-swatch" type="button" data-color="#4d9de0" style="background:#4d9de0" aria-label="Blue" aria-pressed="false"></button><button class="color-swatch" type="button" data-color="#a77be8" style="background:#a77be8" aria-label="Purple" aria-pressed="false"></button><button class="color-swatch" type="button" data-color="#f5a6c8" style="background:#f5a6c8" aria-label="Pink" aria-pressed="false"></button>
+</div></div><span class="board-spacer"></span><div class="tool-group"><label class="board-action" for="imageInput">▧ Add image</label><input id="imageInput" type="file" accept="image/*"><button class="board-action primary" id="saveBtn" type="button">↓ Save PNG</button></div></div>
+</div>
+<div class="board-stage"><div class="board-canvas-wrap"><canvas id="drawingBoard" aria-label="Drawing area. Use a finger, mouse or stylus to draw."></canvas><span class="canvas-hint">Your ideas belong here ✦</span></div></div>
+<div class="board-footer"><span><strong>Yalumy Board</strong> · A little space to think visually.</span><span id="boardStatus" aria-live="polite">Ready to draw</span></div>
+</section></main>
+<script>
+(() => {
+const canvas=document.getElementById("drawingBoard"),ctx=canvas.getContext("2d",{alpha:false}),wrap=canvas.parentElement,sizeInput=document.getElementById("toolSize"),sizeValue=document.getElementById("sizeValue"),status=document.getElementById("boardStatus"),imageInput=document.getElementById("imageInput");
+const backgrounds={black:"#202228",white:"#ffffff",green:"#205b43"},state={surface:"black",tool:"pen",color:"#ffffff",size:4,drawing:false,last:null};
+let history=[],historyIndex=-1,resizeTimer=null;
+function fillSurface(){ctx.save();ctx.globalCompositeOperation="source-over";ctx.fillStyle=backgrounds[state.surface];ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}
+function snapshot(){history=history.slice(0,historyIndex+1);history.push(canvas.toDataURL("image/png"));if(history.length>35)history.shift();historyIndex=history.length-1;updateHistoryButtons()}
+function restore(data){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);img.src=data}
+function updateHistoryButtons(){const undo=document.getElementById("undoBtn"),redo=document.getElementById("redoBtn");undo.disabled=historyIndex<=0;redo.disabled=historyIndex>=history.length-1;[undo,redo].forEach(b=>{b.style.opacity=b.disabled?".42":"1";b.style.cursor=b.disabled?"not-allowed":"pointer"})}
+function resizeCanvas(){const rect=wrap.getBoundingClientRect();if(!rect.width||!rect.height)return;const old=document.createElement("canvas");old.width=canvas.width||1;old.height=canvas.height||1;if(canvas.width&&canvas.height)old.getContext("2d").drawImage(canvas,0,0);const ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(1,0,0,1,0,0);fillSurface();if(old.width>1&&old.height>1)ctx.drawImage(old,0,0,canvas.width,canvas.height);if(!history.length)snapshot()}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*(canvas.width/r.width),y:(e.clientY-r.top)*(canvas.height/r.height)}}
+function drawSegment(a,b){ctx.save();ctx.globalCompositeOperation=state.tool==="eraser"?"destination-out":"source-over";ctx.globalAlpha=state.tool==="marker"?.48:1;ctx.strokeStyle=state.color;ctx.lineWidth=state.size*(canvas.width/canvas.getBoundingClientRect().width)*(state.tool==="eraser"?1.8:1);ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()}
+function selectTool(tool){state.tool=tool;document.querySelectorAll("[data-tool]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tool===tool)));canvas.style.cursor=tool==="eraser"?"cell":"crosshair";status.textContent=tool==="eraser"?"Eraser selected":tool==="marker"?"Marker selected":"Pencil selected"}
+canvas.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);state.drawing=true;state.last=point(e);drawSegment(state.last,{x:state.last.x+.01,y:state.last.y+.01})});
+canvas.addEventListener("pointermove",e=>{if(!state.drawing)return;e.preventDefault();const next=point(e);drawSegment(state.last,next);state.last=next});
+function endStroke(){if(!state.drawing)return;state.drawing=false;state.last=null;snapshot();status.textContent="Drawing saved in this session"}
+canvas.addEventListener("pointerup",endStroke);canvas.addEventListener("pointercancel",endStroke);canvas.addEventListener("lostpointercapture",endStroke);
+document.querySelectorAll("[data-surface]").forEach(b=>b.addEventListener("click",()=>{state.surface=b.dataset.surface;document.querySelectorAll("[data-surface]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const shot=canvas.toDataURL("image/png"),img=new Image();img.onload=()=>{fillSurface();ctx.drawImage(img,0,0,canvas.width,canvas.height);snapshot()};img.src=shot;status.textContent=b.textContent+" surface"}));
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>selectTool(b.dataset.tool)));
+document.querySelectorAll("[data-color]").forEach(b=>b.addEventListener("click",()=>{state.color=b.dataset.color;document.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));if(state.tool==="eraser")selectTool("pen")}));
+sizeInput.addEventListener("input",()=>{state.size=Number(sizeInput.value);sizeValue.textContent=state.size+" px"});
+document.getElementById("undoBtn").addEventListener("click",()=>{if(historyIndex<=0)return;historyIndex--;restore(history[historyIndex]);updateHistoryButtons();status.textContent="Last action undone"});
+document.getElementById("redoBtn").addEventListener("click",()=>{if(historyIndex>=history.length-1)return;historyIndex++;restore(history[historyIndex]);updateHistoryButtons();status.textContent="Action restored"});
+document.getElementById("clearBtn").addEventListener("click",()=>{if(!confirm("Clear everything on this board?"))return;fillSurface();snapshot();status.textContent="Board cleared"});
+imageInput.addEventListener("change",()=>{const file=imageInput.files&&imageInput.files[0];if(!file)return;if(!file.type.startsWith("image/")){status.textContent="Please choose an image file";imageInput.value="";return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(canvas.width*.72/img.width,canvas.height*.72/img.height,1),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);snapshot();status.textContent="Image added to board";imageInput.value=""};img.src=reader.result};reader.readAsDataURL(file)});
+document.getElementById("saveBtn").addEventListener("click",()=>{const a=document.createElement("a");a.download="yalumy-board.png";a.href=canvas.toDataURL("image/png");a.click();status.textContent="Your board is ready to save"});
+if("ResizeObserver"in window){const observer=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resizeCanvas,100)});observer.observe(wrap)}else window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body></html>
