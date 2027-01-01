@@ -105,3 +105,74 @@ a{text-decoration:none}
  .hero,.page-hero{margin-inline:0!important;border-radius:22px!important}
  .section{margin-block:28px!important}
 }
+
+
+/* COZY SCENES — keep Focus and Breathe themes functional under the global floral skin. */
+body.focus-body,body.relax-body{
+  --cozy-ink:#45332f;--cozy-muted:#806c63;--cozy-panel:rgba(255,250,242,.88);
+  --cozy-line:rgba(111,77,61,.16);--cozy-accent:#9b695a;--cozy-accent-soft:#ead8c8;
+  color:var(--cozy-ink)!important;background:#eee1d2!important;
+  background-image:radial-gradient(ellipse at 12% 8%,rgba(255,248,225,.9),transparent 36%),linear-gradient(145deg,#eee1d2,#d9c3b1)!important;
+}
+body.focus-body::before,body.focus-body::after,body.relax-body::before,body.relax-body::after{content:none!important;display:none!important;background:none!important}
+body.focus-body .setup-panel,body.focus-body .focus-stage,body.focus-body .custom-panel,
+body.relax-body .relax-intro,body.relax-body .breathing-studio{
+  color:var(--cozy-ink)!important;background:var(--cozy-panel)!important;
+  border:1px solid var(--cozy-line)!important;border-radius:25px!important;
+  box-shadow:0 14px 38px rgba(87,58,43,.09)!important;backdrop-filter:blur(18px);
+}
+body.focus-body h1,body.focus-body h2,body.focus-body h3,body.relax-body h1,body.relax-body h2,body.relax-body h3{color:var(--cozy-ink)!important}
+body.focus-body p,body.relax-body p,body.focus-body .field-label,body.focus-body fieldset legend,
+body.focus-body .timer-center span,body.focus-body .timer-center small,body.focus-body .round-badge,
+body.relax-body .relax-intro p,body.relax-body .breath-note,body.relax-body .studio-topline p{color:var(--cozy-muted)!important}
+body.focus-body .choice,body.focus-body .preset,body.focus-body .theme-chip,body.focus-body .friend-choice,
+body.relax-body .feeling-card,body.relax-body .segmented button{
+  color:var(--cozy-ink)!important;background:rgba(255,255,255,.62)!important;
+  border:1px solid var(--cozy-line)!important;border-radius:15px!important;
+}
+body.focus-body .choice.active,body.focus-body .preset.active,body.focus-body .theme-chip.active,
+body.focus-body .friend-choice.active,body.relax-body .feeling-card.active,body.relax-body .segmented button.active{
+  color:#68463d!important;background:var(--cozy-accent-soft)!important;border-color:#c7a28d!important;
+}
+body.focus-body input,body.focus-body select,body.focus-body textarea,body.relax-body input,body.relax-body select{
+  color:var(--cozy-ink)!important;background:rgba(255,255,255,.82)!important;border:1px solid var(--cozy-line)!important;
+}
+body.focus-body .begin-btn,body.focus-body .main-action,body.relax-body .session-button{
+  color:#fffaf4!important;background:var(--cozy-accent)!important;border:1px solid var(--cozy-accent)!important;
+  border-radius:999px!important;box-shadow:0 7px 16px rgba(111,77,61,.13)!important;
+}
+body.focus-body .secondary-action,body.focus-body .distraction-trigger{
+  color:var(--cozy-ink)!important;background:rgba(255,255,255,.58)!important;border:1px solid var(--cozy-line)!important;border-radius:999px!important;
+}
+body.focus-body .ring-base{stroke:var(--cozy-line)!important}
+body.focus-body .ring-progress{stroke:var(--cozy-accent)!important}
+body.focus-body .progress-card{color:var(--cozy-ink)!important;background:rgba(234,216,200,.42)!important;border:1px solid var(--cozy-line)!important}
+body.focus-body .focus-friend small{color:var(--cozy-ink)!important;background:#fff8ef!important}
+body.focus-body .friend-message{color:var(--cozy-ink)!important;background:#fffaf2!important;border-color:var(--cozy-line)!important}
+body.focus-body dialog .dialog-card{color:var(--cozy-ink)!important;background:#fffaf2!important}
+body.focus-body dialog .dialog-card h2{color:var(--cozy-ink)!important}
+body.focus-body .alarm-status{color:var(--cozy-ink)!important;background:#f3e4d8!important;border-color:#e3c5b4!important}
+body.focus-body .stop-alarm-btn{background:#986052!important;color:white!important}
+body.relax-body .breath-orbit{border-color:var(--cozy-line)!important}
+body.relax-body .breath-circle{color:#fffaf4!important;background:radial-gradient(circle at 35% 25%,#c99b85,#956b5c 72%)!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 16px 42px rgba(111,77,61,.2)!important}
+body.relax-body .breath-circle.complete{background:linear-gradient(145deg,#b9a58a,#8b7662)!important}
+body.relax-body .session-time{color:var(--cozy-ink)!important}
+body.relax-body .breath-note{background:rgba(255,255,255,.42)!important;border-radius:14px;padding:12px 16px}
+body.relax-body .duration-control{color:var(--cozy-muted)!important}
+
+/* Focus: every scene has its own warm, readable palette. */
+body.focus-body.theme-library{--cozy-ink:#4b3930;--cozy-muted:#806c5c;--cozy-panel:rgba(255,250,239,.9);--cozy-line:rgba(120,87,55,.17);--cozy-accent:#9b7153;--cozy-accent-soft:#eee0c9;background:linear-gradient(145deg,#f3e6cf,#d9c6ad)!important}
+body.focus-body.theme-night{--cozy-ink:#f4e8dc;--cozy-muted:#c8b5a7;--cozy-panel:rgba(47,39,43,.9);--cozy-line:rgba(255,230,210,.16);--cozy-accent:#d2a17d;--cozy-accent-soft:rgba(210,161,125,.2);background:radial-gradient(circle at 75% 12%,rgba(190,142,108,.2),transparent 28%),linear-gradient(145deg,#29252b,#44333a)!important}
+body.focus-body.theme-forest{--cozy-ink:#eaf0e4;--cozy-muted:#c1d0bc;--cozy-panel:rgba(38,59,48,.9);--cozy-line:rgba(226,239,216,.17);--cozy-accent:#b5c39a;--cozy-accent-soft:rgba(181,195,154,.2);background:radial-gradient(circle at 80% 8%,rgba(215,195,143,.23),transparent 25%),linear-gradient(145deg,#506b55,#253e34)!important}
+body.focus-body.theme-cafe{--cozy-ink:#f5e8dc;--cozy-muted:#d6bdab;--cozy-panel:rgba(75,51,43,.91);--cozy-line:rgba(255,235,215,.17);--cozy-accent:#dfb58b;--cozy-accent-soft:rgba(223,181,139,.2);background:radial-gradient(circle at 15% 10%,rgba(231,187,137,.24),transparent 25%),linear-gradient(145deg,#775748,#382b2a)!important}
+body.focus-body.theme-ocean{--cozy-ink:#e8f0ec;--cozy-muted:#bfd0cc;--cozy-panel:rgba(36,65,68,.9);--cozy-line:rgba(226,245,239,.17);--cozy-accent:#a9c9bd;--cozy-accent-soft:rgba(169,201,189,.2);background:radial-gradient(circle at 72% 8%,rgba(228,208,165,.23),transparent 25%),linear-gradient(145deg,#527b79,#294c52)!important}
+body.focus-body.theme-minimal{--cozy-ink:#514744;--cozy-muted:#837873;--cozy-panel:rgba(255,255,252,.92);--cozy-line:rgba(100,86,79,.14);--cozy-accent:#a18a7d;--cozy-accent-soft:#eee8e1;background:linear-gradient(145deg,#f5f2ec,#e4dfd6)!important}
+
+/* Breathe: Clean, Dark, Night sky and Nature all remain selectable and distinct. */
+body.relax-body.scene-clean{--cozy-ink:#4b3930;--cozy-muted:#806c5c;--cozy-panel:rgba(255,250,239,.9);--cozy-line:rgba(120,87,55,.17);--cozy-accent:#9b7153;--cozy-accent-soft:#eee0c9;background:linear-gradient(145deg,#f3e6cf,#d9c6ad)!important}
+body.relax-body.scene-dark{--cozy-ink:#f4e8dc;--cozy-muted:#c8b5a7;--cozy-panel:rgba(47,39,43,.9);--cozy-line:rgba(255,230,210,.16);--cozy-accent:#d2a17d;--cozy-accent-soft:rgba(210,161,125,.2);background:linear-gradient(145deg,#29252b,#44333a)!important}
+body.relax-body.scene-night{--cozy-ink:#f0e8e4;--cozy-muted:#c7b8bd;--cozy-panel:rgba(39,43,60,.9);--cozy-line:rgba(237,228,244,.16);--cozy-accent:#c4abc9;--cozy-accent-soft:rgba(196,171,201,.2);background:radial-gradient(circle at 18% 10%,rgba(202,174,205,.2),transparent 24%),linear-gradient(145deg,#24283d,#3d3449)!important}
+body.relax-body.scene-nature{--cozy-ink:#edf0e4;--cozy-muted:#c7d2bb;--cozy-panel:rgba(42,62,49,.91);--cozy-line:rgba(230,241,218,.17);--cozy-accent:#b8c99a;--cozy-accent-soft:rgba(184,201,154,.2);background:radial-gradient(circle at 72% 12%,rgba(230,207,153,.25),transparent 23%),linear-gradient(145deg,#647b5d,#30483b)!important}
+body.focus-body.theme-night .timer-center strong,body.focus-body.theme-forest .timer-center strong,body.focus-body.theme-cafe .timer-center strong,body.focus-body.theme-ocean .timer-center strong,
+body.relax-body.scene-dark .session-time,body.relax-body.scene-night .session-time,body.relax-body.scene-nature .session-time{color:var(--cozy-ink)!important}
+@media(max-width:760px){body.focus-body .focus-layout{width:94%!important;padding:12px 0 28px!important}body.relax-body .relax-shell{width:94%!important;margin:18px auto 36px!important}body.focus-body .setup-panel,body.focus-body .focus-stage,body.focus-body .custom-panel,body.relax-body .relax-intro,body.relax-body .breathing-studio{border-radius:22px!important}}
