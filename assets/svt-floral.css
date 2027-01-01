@@ -83,3 +83,25 @@ body.focus-body,body.relax-body{background:linear-gradient(145deg,#F7F0E6,#EDE1D
 .lesson-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lesson-page footer{margin:44px 0 20px!important;padding:22px 0;border-top:1px solid var(--y-line)}
 @media(max-width:720px){.lesson-page{width:calc(100% - 26px)!important;padding-top:12px!important}.lesson-hero{margin:12px 0 28px!important}.lesson-resource-grid,.lesson-activity-grid,.lesson-activity-grid-two{grid-template-columns:1fr}.lesson-resource-card{align-items:flex-start;flex-wrap:wrap;padding:18px}.lesson-resource-card>div:nth-child(2){flex:1 1 calc(100% - 64px)}.lesson-resource-card .resource-open{margin-left:64px}.lesson-activity-card{min-height:unset}.lesson-activity-card b{margin-top:4px}}
+
+
+/* Mobile polish: calm icon tiles and cards that never overflow. */
+.card,.card:link,.card:visited,.card:hover,.card:active{color:var(--y-ink)!important;text-decoration:none!important}
+.card *,.card *:link,.card *:visited{text-decoration:none!important}
+.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;width:100%!important;min-width:0!important;overflow:visible!important}
+.card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:260px!important;overflow:hidden!important;padding:24px!important;gap:10px!important;border-radius:24px!important}
+.card h3{margin:5px 0 2px!important;font-size:1.15rem!important;line-height:1.35!important}
+.card p{margin:0!important;line-height:1.7!important;font-size:.96rem!important}
+.card .more{display:inline-flex!important;align-items:center;gap:8px;margin-top:auto!important;padding-top:16px!important;color:var(--y-rose)!important;font-weight:750!important}
+.card-icon{display:grid!important;place-items:center!important;width:54px!important;height:54px!important;min-width:54px!important;border-radius:18px!important;background:linear-gradient(145deg,#F8E8EC,#F1E4D8)!important;color:var(--y-rose)!important;font-size:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important}
+.card-icon svg{display:block;width:27px;height:27px;stroke:currentColor}
+.card:hover{transform:translateY(-3px)!important;box-shadow:0 14px 32px rgba(74,0,13,.08)!important}
+a{text-decoration:none}
+@media(max-width:700px){
+ .wrap{width:100%!important;max-width:none!important;padding-inline:0!important}
+ main{width:100%!important;max-width:none!important;padding-inline:16px!important}
+ .cards{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .card{min-height:unset!important;padding:21px!important;border-radius:22px!important}
+ .hero,.page-hero{margin-inline:0!important;border-radius:22px!important}
+ .section{margin-block:28px!important}
+}
