@@ -43,9 +43,9 @@
 .board-workspace.is-fullscreen .board-canvas-wrap{height:100%;min-height:0;flex:1}
 .board-workspace.is-fullscreen .board-footer{flex:0 0 auto}
 .text-editor{position:absolute;z-index:4;display:none;width:min(300px,calc(100% - 24px));padding:9px;border:1px solid #e3cbd0;border-radius:12px;background:#fff;box-shadow:0 8px 28px #0003}
-.text-editor textarea{display:block;width:100%;min-height:72px;resize:vertical;border:1px solid #eadbd7;border-radius:8px;padding:9px;font:16px/1.4 inherit;color:#39282d;background:#fff}
+.text-editor textarea{display:block;width:100%;min-height:72px;resize:vertical;border:1px solid #eadbd7;border-radius:8px;padding:9px;font-family:inherit;font-size:16px;line-height:1.4;color:#39282d;background:#fff}
 .text-editor-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:7px}
-.text-editor-actions button{border:1px solid #eadbd7;border-radius:8px;padding:7px 11px;background:#fff;color:#50363d;font:600 13px inherit}
+.text-editor-actions button{border:1px solid #eadbd7;border-radius:8px;padding:7px 11px;background:#fff;color:#50363d;font-family:inherit;font-size:13px;font-weight:600}
 .text-editor-actions .apply-text{background:#7d263f;border-color:#7d263f;color:#fff}
 body.board-lock{overflow:hidden}
 
@@ -85,7 +85,7 @@ function selectTool(tool){state.tool=tool;document.querySelectorAll("[data-tool]
 const textEditor=document.getElementById("textEditor"),textInput=document.getElementById("boardTextInput");let textPoint=null;
 function openTextEditor(p){textPoint=p;const r=canvas.getBoundingClientRect(),scaleX=r.width/canvas.width,scaleY=r.height/canvas.height;textEditor.style.left=Math.max(8,Math.min(r.width-310,p.x*scaleX))+"px";textEditor.style.top=Math.max(8,Math.min(r.height-150,p.y*scaleY))+"px";textEditor.style.display="block";textInput.value="";textInput.style.color=state.color;textInput.focus()}
 function closeTextEditor(){textEditor.style.display="none";textPoint=null}
-function commitText(){const value=textInput.value.trim();if(!value||!textPoint){closeTextEditor();return}const fontSize=Math.max(16,state.size*3)*(canvas.width/canvas.getBoundingClientRect().width);ctx.save();ctx.fillStyle=state.color;ctx.font="600 "+fontSize+"px Arial, sans-serif";ctx.textBaseline="top";ctx.direction=/[\\u0590-\\u08ff]/.test(value)?"rtl":"ltr";ctx.textAlign=ctx.direction==="rtl"?"right":"left";const lines=value.split("\\n"),lineHeight=fontSize*1.3;lines.forEach((line,i)=>ctx.fillText(line,textPoint.x,textPoint.y+i*lineHeight));ctx.restore();closeTextEditor();snapshot();status.textContent="Text added to board"}
+function commitText(){const value=textInput.value.trim();if(!value||!textPoint){closeTextEditor();return}const fontSize=Math.max(16,state.size*3)*(canvas.width/canvas.getBoundingClientRect().width);ctx.save();ctx.fillStyle=state.color;ctx.font="600 "+fontSize+"px Arial, sans-serif";ctx.textBaseline="top";ctx.direction=/[\u0590-\u08ff]/.test(value)?"rtl":"ltr";ctx.textAlign=ctx.direction==="rtl"?"right":"left";const lines=value.split("\n"),lineHeight=fontSize*1.3;lines.forEach((line,i)=>ctx.fillText(line,textPoint.x,textPoint.y+i*lineHeight));ctx.restore();closeTextEditor();snapshot();status.textContent="Text added to board"}
 document.getElementById("applyText").addEventListener("click",commitText);document.getElementById("cancelText").addEventListener("click",closeTextEditor);
 textInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();commitText()}if(e.key==="Escape"){e.preventDefault();closeTextEditor()}});
 
