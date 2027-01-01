@@ -17,7 +17,7 @@
 .tool-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .tool-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .tool-label{margin-right:3px;color:#8a6d73;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.board-tool,.board-action,.board-mode{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 12px;border:1px solid #eadbd7;border-radius:12px;background:#fff;color:#50363d;font:600 .84rem/1.2 inherit;cursor:pointer;transition:.18s ease}
+.board-tool,.board-action,.board-mode{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 12px;border:1px solid #eadbd7;border-radius:12px;background:#fff;color:#50363d;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:.18s ease}
 .board-tool:hover,.board-action:hover,.board-mode:hover{border-color:#cbaab0;transform:translateY(-1px)}
 .board-tool[aria-pressed=true],.board-mode[aria-pressed=true]{border-color:#8d334c;background:#f8edf0;color:#7b263f;box-shadow:inset 0 0 0 1px #8d334c}
 .tool-symbol{font-size:1.05rem;line-height:1}
@@ -62,8 +62,8 @@ const canvas=document.getElementById("drawingBoard"),ctx=canvas.getContext("2d",
 const backgrounds={black:"#202228",white:"#ffffff",green:"#205b43"},state={surface:"black",tool:"pen",color:"#ffffff",size:4,drawing:false,last:null};let currentBackground=backgrounds.black;function getCurrentBackground(){return currentBackground}
 let history=[],historyIndex=-1,resizeTimer=null;
 function fillSurface(){ctx.save();ctx.globalCompositeOperation="source-over";ctx.fillStyle=backgrounds[state.surface];ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}
-function snapshot(){history=history.slice(0,historyIndex+1);history.push(canvas.toDataURL("image/png"));if(history.length>35)history.shift();historyIndex=history.length-1;updateHistoryButtons()}
-function restore(data){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);img.src=data}
+function snapshot(){history=history.slice(0,historyIndex+1);history.push({data:canvas.toDataURL("image/png"),surface:state.surface});if(history.length>35)history.shift();historyIndex=history.length-1;updateHistoryButtons()}
+function restore(item){const img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,canvas.width,canvas.height);state.surface=item.surface;currentBackground=backgrounds[item.surface];document.querySelectorAll("[data-surface]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.surface===item.surface)))};img.src=item.data}
 function updateHistoryButtons(){const undo=document.getElementById("undoBtn"),redo=document.getElementById("redoBtn");undo.disabled=historyIndex<=0;redo.disabled=historyIndex>=history.length-1;[undo,redo].forEach(b=>{b.style.opacity=b.disabled?".42":"1";b.style.cursor=b.disabled?"not-allowed":"pointer"})}
 function resizeCanvas(){const rect=wrap.getBoundingClientRect();if(!rect.width||!rect.height)return;const old=document.createElement("canvas");old.width=canvas.width||1;old.height=canvas.height||1;if(canvas.width&&canvas.height)old.getContext("2d").drawImage(canvas,0,0);const ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(1,0,0,1,0,0);fillSurface();if(old.width>1&&old.height>1)ctx.drawImage(old,0,0,canvas.width,canvas.height);if(!history.length)snapshot()}
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*(canvas.width/r.width),y:(e.clientY-r.top)*(canvas.height/r.height)}}
